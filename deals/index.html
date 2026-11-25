@@ -7,11 +7,13 @@
 <style>
 :root{--bg:#0b0f14;--card:#141c27;--bd:#243044;--a:#0a84ff;--mu:#8b9bb4;--g:#22c55e;--r:#ef4444;--o:#f59e0b;--w:#e8eef7;--hdr:#1a2433;--gold:#eab308;--star:#fbbf24}
 *{box-sizing:border-box;margin:0;padding:0}html{font-size:15px}
-body{background:var(--bg);color:var(--w);font-family:system-ui,-apple-system,sans-serif;max-width:1280px;margin:0 auto;padding:0 8px 48px;-webkit-text-size-adjust:100%}
-.site-nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;padding:10px 12px;background:#12151b;border-bottom:1px solid #2a2f3a;position:sticky;top:0;z-index:200;margin:0 -8px 8px}
-.site-nav a{display:inline-flex;align-items:center;gap:4px;padding:8px 14px;border-radius:999px;font-size:.88rem;font-weight:600;text-decoration:none;color:#9aa0a6;border:1px solid #2a2f3a;background:#1a1d24;min-height:40px}
-.site-nav a:hover{border-color:#f59e0b;color:#f59e0b}
-.site-nav a.on{background:#2a2110;border-color:#f59e0b;color:#fbbf24}
+body{background:var(--bg);color:var(--w);font-family:system-ui,-apple-system,sans-serif;max-width:1280px;margin:0 auto;padding:0 8px 48px;padding-right:72px;-webkit-text-size-adjust:100%}
+.side-switch{position:fixed;right:12px;top:50%;transform:translateY(-50%);z-index:9999;display:flex;flex-direction:column;gap:8px;padding:10px 8px;border-radius:16px;background:rgba(18,21,27,.92);border:1px solid #2a2f3a;backdrop-filter:blur(10px);box-shadow:0 8px 28px rgba(0,0,0,.45)}
+.side-switch a{display:flex;align-items:center;justify-content:center;width:52px;min-height:52px;border-radius:12px;text-decoration:none;font-size:1.25rem;color:#9aa0a6;background:#1a1d24;border:1px solid #2a2f3a}
+.side-switch a span.lbl{display:none;font-size:.72rem;font-weight:600;margin-top:2px}
+.side-switch a:hover{border-color:#f59e0b;color:#fbbf24}
+.side-switch a.on{background:#2a2110;border-color:#f59e0b;color:#fbbf24;box-shadow:0 0 0 2px rgba(245,158,11,.25)}
+@media (min-width:900px){.side-switch a{width:auto;min-width:72px;flex-direction:column;padding:10px 12px}.side-switch a span.lbl{display:block}body{padding-right:100px}}
 header{text-align:center;padding:12px 0 8px;border-bottom:1px solid var(--bd);margin-bottom:6px}
 header h1{font-size:clamp(1.1rem,3.5vw,1.45rem)}
 header .sub{color:var(--mu);font-size:.78rem;margin-top:4px}
@@ -22,61 +24,33 @@ header .sub a{color:var(--a);text-decoration:none;margin:0 6px}
 .tabs-main{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 6px}
 .tabs-main button{background:var(--card);border:2px solid var(--bd);color:var(--w);padding:7px 14px;border-radius:10px;cursor:pointer;font-size:.82rem;font-weight:600}
 .tabs-main button.on{background:var(--a);border-color:var(--a);color:#fff}
-.tabs-main button.cat-apple.on{background:#555;border-color:#a1a1aa}
-.tabs-main button.cat-metal.on{background:#854d0e;border-color:var(--gold);color:#fef9c3}
-.tabs-main button.cat-fav.on{background:#422006;border-color:var(--star);color:var(--star)}
 .tabs-sub{display:flex;flex-wrap:wrap;gap:4px;margin:2px 0 6px;padding:6px 0;border-top:1px dashed var(--bd)}
 .tabs-sub button{background:transparent;border:1px solid var(--bd);color:var(--mu);padding:3px 9px;border-radius:999px;cursor:pointer;font-size:.7rem}
 .tabs-sub button.on{border-color:var(--a);color:var(--a);background:rgba(10,132,255,.12)}
 .meta{font-size:.72rem;color:var(--mu);margin:4px 0 6px}
 .rbtn{background:var(--card);border:1px solid var(--bd);color:var(--mu);padding:6px 9px;border-radius:8px;cursor:pointer;font-size:.76rem}
-.rbtn.on{border-color:var(--a);color:var(--a)}.rbtn.primary{background:var(--a);color:#fff;border-color:var(--a)}.rbtn.primary:disabled{opacity:.55}
+.rbtn.on{border-color:var(--a);color:var(--a)}.rbtn.primary{background:var(--a);color:#fff;border-color:var(--a)}
 .wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--bd);border-radius:10px}
 table{width:100%;border-collapse:collapse;min-width:900px;background:var(--card)}
 th,td{padding:7px 8px;text-align:left;border-bottom:1px solid var(--bd);vertical-align:middle}
 th{background:var(--hdr);color:var(--mu);font-size:.68rem;font-weight:600;white-space:nowrap;cursor:pointer;user-select:none;position:sticky;top:0;z-index:1}
-th:hover{color:var(--a)}th .arrow{opacity:.4;margin-left:2px;font-size:.6rem}th.on{color:var(--a)}th.on .arrow{opacity:1}
-td{font-size:.78rem}tr:hover td{background:#1a2433}
-.col-fav{text-align:center;width:2.2rem}
-.star{cursor:pointer;font-size:1.05rem;color:var(--mu);line-height:1}.star.on{color:var(--star)}
-.col-brand{white-space:nowrap;color:var(--a);font-weight:600;cursor:pointer}.col-brand:hover{text-decoration:underline}
-.col-name{min-width:10rem;line-height:1.3}
-.col-unit{color:var(--mu);font-size:.68rem;white-space:nowrap}
-.col-cat{white-space:nowrap;color:var(--mu);font-size:.7rem}
-.col-code{color:var(--mu);font-size:.68rem}
-.col-price{text-align:right;font-weight:800;font-size:.92rem;white-space:nowrap}
-.col-orig{text-align:right;color:var(--mu);font-size:.78rem;white-space:nowrap}
-.col-pct{text-align:right;white-space:nowrap;font-weight:700;color:#f97316}
-.col-save{text-align:right;white-space:nowrap}
+td{font-size:.78rem}
+.star{cursor:pointer;font-size:1.05rem;color:var(--mu)}.star.on{color:var(--star)}
+.col-brand{white-space:nowrap;color:var(--a);font-weight:600}
+.col-price{text-align:right;font-weight:800;font-size:.92rem}
+.col-orig{text-align:right;color:var(--mu)}
 .save-pill{display:inline-block;background:linear-gradient(90deg,#c2410c,#ea580c);color:#fff;font-weight:800;font-size:.74rem;padding:2px 6px;border-radius:5px}
-.col-stock{text-align:center}
-.col-days{text-align:right;white-space:nowrap;font-weight:600}
-.days-ok{color:var(--g)}.days-warn{color:var(--o)}.days-urgent{color:var(--r)}.days-none{color:var(--mu)}
-.col-hist{min-width:4.5rem}.spark{display:inline-block;vertical-align:middle}
-.col-link{text-align:center}
-.badge{display:inline-block;font-size:.64rem;padding:1px 6px;border-radius:999px;font-weight:600}
-.in{background:rgba(34,197,94,.22);color:var(--g)}.out{background:rgba(239,68,68,.18);color:var(--r)}.low{background:rgba(245,158,11,.22);color:var(--o)}
-.buy{display:inline-block;padding:3px 8px;background:var(--a);color:#fff;border-radius:6px;text-decoration:none;font-size:.68rem;font-weight:600}
-footer{text-align:center;padding:14px;color:var(--mu);font-size:.68rem;line-height:1.45}
+footer{text-align:center;padding:14px;color:var(--mu);font-size:.68rem}
 .empty{text-align:center;padding:28px;color:var(--mu)}
-@media (min-width:768px) and (max-width:1366px){
-  body{font-size:16px}
-  header h1{font-size:1.35rem!important}
-  .toolbar input,.rbtn,button{min-height:44px;padding:10px 14px;font-size:.95rem;border-radius:10px}
-  .tabs-main button{min-height:44px;padding:10px 16px;font-size:.9rem}
-  th,td{padding:12px 10px}
-  table{font-size:.9rem}
-  .site-nav a{min-height:44px;padding:10px 18px;font-size:.95rem}
-}
-@media (pointer:coarse){.site-nav a,.rbtn,button,.star{min-height:44px}}
+@media (min-width:768px){.toolbar input,.rbtn,button{min-height:44px;padding:10px 14px}.tabs-main button{min-height:44px}}
 </style>
 </head>
 <body>
-<nav class="site-nav">
-  <a href="https://rl625.github.io/gold-costco-app/">🥇 黃金</a>
-  <a href="https://rl625.github.io/gold-costco-app/btc/">₿ BTC</a>
-  <a href="https://rl625.github.io/gold-costco-app/deals/" class="on">🛒 好市多特價</a>
-  <a href="https://rl625.github.io/costco-blackfriday-2026/">🔥 黑五2026</a>
+<nav class="side-switch" id="sideSwitch" aria-label="頁面切換">
+<a href="https://rl625.github.io/gold-costco-app/" title="黃金" data-page="gold">🥇<span class="lbl">黃金</span></a>
+<a href="https://rl625.github.io/gold-costco-app/btc/" title="BTC" data-page="btc">₿<span class="lbl">BTC</span></a>
+<a href="https://rl625.github.io/gold-costco-app/deals/" class="on" title="特價" data-page="deals">🛒<span class="lbl">特價</span></a>
+<a href="https://rl625.github.io/costco-blackfriday-2026/" title="黑五" data-page="bf">🔥<span class="lbl">黑五</span></a>
 </nav>
 <header>
   <h1>🔥 好市多特價專區</h1>
@@ -95,31 +69,30 @@ footer{text-align:center;padding:14px;color:var(--mu);font-size:.68rem;line-heig
 </div>
 <div class="label">大分類</div>
 <div class="tabs-main" id="tabs"></div>
-<div class="label">品牌（點品牌看該品牌全部商品）</div>
+<div class="label">品牌</div>
 <div class="tabs-sub" id="brands"></div>
-<div class="brand-info" id="brandInfo"></div>
 <p class="meta" id="meta">載入中…</p>
 <div class="wrap"><table>
 <thead><tr>
   <th data-s="fav" style="text-align:center">★</th>
-  <th data-s="brand">品牌 <span class="arrow"></span></th>
-  <th data-s="name">商品名稱 <span class="arrow"></span></th>
-  <th data-s="unit">單位價 <span class="arrow"></span></th>
-  <th data-s="cat">分類 <span class="arrow"></span></th>
-  <th data-s="code">編號 <span class="arrow"></span></th>
-  <th data-s="orig" style="text-align:right">原價 <span class="arrow"></span></th>
-  <th data-s="price" style="text-align:right">售價 <span class="arrow"></span></th>
-  <th data-s="pct" style="text-align:right">折扣% <span class="arrow"></span></th>
-  <th data-s="save" style="text-align:right">現省 <span class="arrow"></span></th>
-  <th data-s="stock" style="text-align:center">庫存 <span class="arrow"></span></th>
-  <th data-s="days" style="text-align:right">剩餘 <span class="arrow"></span></th>
+  <th data-s="brand">品牌</th>
+  <th data-s="name">商品名稱</th>
+  <th data-s="unit">單位價</th>
+  <th data-s="cat">分類</th>
+  <th data-s="code">編號</th>
+  <th data-s="orig" style="text-align:right">原價</th>
+  <th data-s="price" style="text-align:right">售價</th>
+  <th data-s="pct" style="text-align:right">折扣%</th>
+  <th data-s="save" style="text-align:right">現省</th>
+  <th data-s="stock" style="text-align:center">庫存</th>
+  <th data-s="days" style="text-align:right">剩餘</th>
   <th data-s="hist">走勢</th>
   <th></th>
 </tr></thead>
 <tbody id="tbody"></tbody>
 </table></div>
 <div class="empty" id="empty" style="display:none">沒有符合的商品</div>
-<footer>資料來源：costco.com.tw · 點欄位標題可排序 · 收藏與價格歷史存在本機</footer>
+<footer>資料來源：costco.com.tw · 收藏與價格歷史存在本機</footer>
 <script src="./app.js?v=12"></script>
 </body>
 </html>
