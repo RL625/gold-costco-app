@@ -8,6 +8,10 @@
 :root{--bg:#0b0f14;--card:#141c27;--bd:#243044;--a:#0a84ff;--mu:#8b9bb4;--g:#22c55e;--r:#ef4444;--o:#f59e0b;--w:#e8eef7;--hdr:#1a2433;--gold:#eab308;--star:#fbbf24}
 *{box-sizing:border-box;margin:0;padding:0}html{font-size:15px}
 body{background:var(--bg);color:var(--w);font-family:system-ui,-apple-system,sans-serif;max-width:1280px;margin:0 auto;padding:0 8px 48px;-webkit-text-size-adjust:100%}
+.site-nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;padding:10px 12px;background:#12151b;border-bottom:1px solid #2a2f3a;position:sticky;top:0;z-index:200;margin:0 -8px 8px}
+.site-nav a{display:inline-flex;align-items:center;gap:4px;padding:8px 14px;border-radius:999px;font-size:.88rem;font-weight:600;text-decoration:none;color:#9aa0a6;border:1px solid #2a2f3a;background:#1a1d24;min-height:40px}
+.site-nav a:hover{border-color:#f59e0b;color:#f59e0b}
+.site-nav a.on{background:#2a2110;border-color:#f59e0b;color:#fbbf24}
 header{text-align:center;padding:12px 0 8px;border-bottom:1px solid var(--bd);margin-bottom:6px}
 header h1{font-size:clamp(1.1rem,3.5vw,1.45rem)}
 header .sub{color:var(--mu);font-size:.78rem;margin-top:4px}
@@ -53,15 +57,27 @@ td{font-size:.78rem}tr:hover td{background:#1a2433}
 .badge{display:inline-block;font-size:.64rem;padding:1px 6px;border-radius:999px;font-weight:600}
 .in{background:rgba(34,197,94,.22);color:var(--g)}.out{background:rgba(239,68,68,.18);color:var(--r)}.low{background:rgba(245,158,11,.22);color:var(--o)}
 .buy{display:inline-block;padding:3px 8px;background:var(--a);color:#fff;border-radius:6px;text-decoration:none;font-size:.68rem;font-weight:600}
-.ph{font-size:.6rem;margin-top:1px;font-weight:600}.ph.down{color:#22c55e}.ph.up{color:#ef4444}
 footer{text-align:center;padding:14px;color:var(--mu);font-size:.68rem;line-height:1.45}
 .empty{text-align:center;padding:28px;color:var(--mu)}
-.tag-apple{color:#a1a1aa}.tag-metal{color:var(--gold)}
-.brand-info{font-size:.75rem;color:var(--mu);margin:0 0 6px;padding:6px 10px;background:var(--card);border-radius:8px;border:1px solid var(--bd);display:none}
-.brand-info.show{display:block}.brand-info b{color:var(--a)}
+@media (min-width:768px) and (max-width:1366px){
+  body{font-size:16px}
+  header h1{font-size:1.35rem!important}
+  .toolbar input,.rbtn,button{min-height:44px;padding:10px 14px;font-size:.95rem;border-radius:10px}
+  .tabs-main button{min-height:44px;padding:10px 16px;font-size:.9rem}
+  th,td{padding:12px 10px}
+  table{font-size:.9rem}
+  .site-nav a{min-height:44px;padding:10px 18px;font-size:.95rem}
+}
+@media (pointer:coarse){.site-nav a,.rbtn,button,.star{min-height:44px}}
 </style>
 </head>
 <body>
+<nav class="site-nav">
+  <a href="https://rl625.github.io/gold-costco-app/">🥇 黃金</a>
+  <a href="https://rl625.github.io/gold-costco-app/btc/">₿ BTC</a>
+  <a href="https://rl625.github.io/gold-costco-app/deals/" class="on">🛒 好市多特價</a>
+  <a href="https://rl625.github.io/costco-blackfriday-2026/">🔥 黑五2026</a>
+</nav>
 <header>
   <h1>🔥 好市多特價專區</h1>
   <p class="sub">
@@ -104,6 +120,6 @@ footer{text-align:center;padding:14px;color:var(--mu);font-size:.68rem;line-heig
 </table></div>
 <div class="empty" id="empty" style="display:none">沒有符合的商品</div>
 <footer>資料來源：costco.com.tw · 點欄位標題可排序 · 收藏與價格歷史存在本機</footer>
-<script src="./app.js?v=11"></script>
+<script src="./app.js?v=12"></script>
 </body>
 </html>

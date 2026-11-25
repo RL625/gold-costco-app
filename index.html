@@ -2,13 +2,16 @@
 <html lang="zh-TW">
 <head>
 <meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
 <title>金脈終端 GoldVein</title>
 <link rel="canonical" href="https://rl625.github.io/gold-costco-app/"/>
+<style>.site-nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;padding:10px 12px;background:#12151b;border-bottom:1px solid #2a2f3a;position:sticky;top:0;z-index:200}.site-nav a{display:inline-flex;align-items:center;gap:4px;padding:8px 14px;border-radius:999px;font-size:.88rem;font-weight:600;text-decoration:none;color:#9aa0a6;border:1px solid #2a2f3a;background:#1a1d24;min-height:40px}.site-nav a:hover{border-color:#f5c518;color:#f5c518}.site-nav a.on{background:#2a2110;border-color:#f5c518;color:#f5c518}@media (min-width:768px){.site-nav a{min-height:44px;padding:10px 18px}}body{margin:0;background:#0f1419;color:#8b9bb4;font-family:system-ui,sans-serif}</style>
 <script src="https://cdn.jsdelivr.net/npm/pako@2.1.0/dist/pako.min.js"></script>
 <script>
 var SRC = 'https://cdn.jsdelivr.net/gh/RL625/gold-costco-app@859b55d/index.html';
 var PAXG_SRC = 'https://cdn.jsdelivr.net/gh/RL625/gold-costco-app@859b55d/paxg-futures.js';
+var NAV = '<nav class="site-nav"><a href="https://rl625.github.io/gold-costco-app/" class="on">🥇 黃金</a><a href="https://rl625.github.io/gold-costco-app/btc/">₿ BTC</a><a href="https://rl625.github.io/gold-costco-app/deals/">🛒 好市多特價</a><a href="https://rl625.github.io/costco-blackfriday-2026/">🔥 黑五2026</a></nav>';
+var NAVCSS = '.site-nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;padding:10px 12px;background:#12151b;border-bottom:1px solid #2a2f3a;position:sticky;top:0;z-index:200}.site-nav a{display:inline-flex;align-items:center;gap:4px;padding:8px 14px;border-radius:999px;font-size:.88rem;font-weight:600;text-decoration:none;color:#9aa0a6;border:1px solid #2a2f3a;background:#1a1d24;min-height:40px}.site-nav a:hover{border-color:#f5c518;color:#f5c518}.site-nav a.on{background:#2a2110;border-color:#f5c518;color:#f5c518}@media (min-width:768px){.site-nav a{min-height:44px;padding:10px 18px}}@media (min-width:768px) and (max-width:1366px){body{font-size:16px}.card{padding:18px}button,.period-btns button{min-height:44px;padding:10px 16px;font-size:.95rem}header h1{font-size:1.4rem!important}}@media (pointer:coarse){button,.period-btns button{min-height:44px}}';
 Promise.all([
   fetch(SRC).then(function(r){ if(!r.ok) throw new Error('page '+r.status); return r.text(); }),
   fetch(PAXG_SRC).then(function(r){ if(!r.ok) throw new Error('paxg '+r.status); return r.text(); }),
@@ -17,14 +20,8 @@ Promise.all([
   var html = pair[0], paxg = pair[1];
   var bin = Uint8Array.from(atob(pair[2].trim()), function(c){ return c.charCodeAt(0); });
   var patch = pako.ungzip(bin, { to: 'string' });
-  paxg = paxg.replace(
-    /const INTERVAL_MAP = \{[^}]+\};/,
-    "const INTERVAL_MAP = { '7': '4h', '14': '1d', '30': '1d', '90': '1d', '180': '1d', '365': '1d', '2000': '1w' };"
-  );
-  paxg = paxg.replace(
-    /const LIMIT_MAP = \{[^}]+\};/,
-    "const LIMIT_MAP = { '7': 42, '14': 14, '30': 30, '90': 90, '180': 180, '365': 365, '2000': 200 };"
-  );
+  paxg = paxg.replace(/const INTERVAL_MAP = \{[^}]+\};/, "const INTERVAL_MAP = { '7': '4h', '14': '1d', '30': '1d', '90': '1d', '180': '1d', '365': '1d', '2000': '1w' };");
+  paxg = paxg.replace(/const LIMIT_MAP = \{[^}]+\};/, "const LIMIT_MAP = { '7': 42, '14': 14, '30': 30, '90': 90, '180': 180, '365': 365, '2000': 200 };");
   if (paxg.indexOf('function bollinger') < 0) {
     var bollPart = patch.split('async function renderCandle')[0];
     paxg = paxg.replace('function sma(arr, n)', bollPart + 'function sma(arr, n)');
@@ -34,33 +31,20 @@ Promise.all([
   var blobUrl = URL.createObjectURL(new Blob([paxg], { type: 'application/javascript' }));
   html = html.replace(/https:\/\/cdn\.jsdelivr\.net\/gh\/RL625\/gold-costco-app@[^"' ]+\/paxg-futures\.js[^"' ]*/g, blobUrl);
   html = html.replace(/src="\.\/paxg-futures\.js[^"]*"/g, 'src="'+blobUrl+'"');
-  html = html.replace(
-    /<div class="period-btns" id="paxgPeriodBtns">[\s\S]*?<\/div>/,
-    '<div class="period-btns" id="paxgPeriodBtns">' +
-    '<button data-days="7">7天 · 4H</button>' +
-    '<button data-days="14">14天 · 日線</button>' +
-    '<button class="active" data-days="30">30天 · 日線</button>' +
-    '<button data-days="90">90天 · 日線</button>' +
-    '<button data-days="180">半年 · 日線</button>' +
-    '<button data-days="365">1年 · 日線</button>' +
-    '</div>'
-  );
-  if (html.indexOf('height: 340px') < 0) {
-    html = html.replace('</style>', '.chart-wrap{height:340px!important;min-height:340px}\n</style>');
-  }
+  html = html.replace(/<div class="period-btns" id="paxgPeriodBtns[\s\S]*?<\/div>/, '<div class="period-btns" id="paxgPeriodBtns"><button data-days="7">7天 · 4H</button><button data-days="14">14天 · 日線</button><button class="active" data-days="30">30天 · 日線</button><button data-days="90">90天 · 日線</button><button data-days="180">半年 · 日線</button><button data-days="365">1年 · 日線</button></div>');
+  if (html.indexOf('height: 340px') < 0) html = html.replace('</style>', '.chart-wrap{height:340px!important;min-height:340px}\n</style>');
   html = html.replace(/href="btc\/"/g, 'href="https://rl625.github.io/gold-costco-app/btc/"');
   html = html.replace(/href="\.\/btc\/"/g, 'href="https://rl625.github.io/gold-costco-app/btc/"');
-
-  var kfix = '<script>(function(){async function loadKAnalysisFixed(){var loading=document.getElementById("kAnalysisLoading"),content=document.getElementById("kAnalysisContent"),grid=document.getElementById("kGrid"),summary=document.getElementById("kSummary");if(loading){loading.style.display="block";loading.textContent="分析各週期中…"}if(content)content.style.display="none";try{var res=await fetch("https://xaus.com/api/v1/history?days=365");if(!res.ok)throw new Error("xaus HTTP "+res.status);var data=await res.json();var all=(data.points||[]).map(function(p){return{d:p.d,c:p.c,h:p.h!=null?p.h:p.c,l:p.l!=null?p.l:p.c}});if(all.length<3)throw new Error("歷史點數不足("+all.length+")");function sliceDays(pts,days){if(!days||days>=2000)return pts.slice();var lastT=Date.parse(pts[pts.length-1].d+"T00:00:00Z");var cut=lastT-days*86400000;return pts.filter(function(p){return Date.parse(p.d+"T00:00:00Z")>=cut})}var periods=[{days:7,label:"7 天"},{days:30,label:"30 天"},{days:90,label:"90 天"},{days:180,label:"半年"},{days:365,label:"1 年"},{days:2000,label:"全部"}];var results=periods.map(function(p){var pts=sliceDays(all,p.days);if(pts.length<2)return{label:p.label,empty:true};if(typeof analyzePeriod==="function"){var a=analyzePeriod(pts,p.label);return a||{label:p.label,empty:true}}var closes=pts.map(function(x){return x.c}),first=closes[0],lastC=closes[closes.length-1],ret=((lastC-first)/first)*100,high=Math.max.apply(null,pts.map(function(x){return x.h})),low=Math.min.apply(null,pts.map(function(x){return x.l}));return{label:p.label,ret:ret,periodHigh:high,periodLow:low,last:lastC,pos:(lastC-low)/(high-low||1),rec:ret>5?"偏買":(ret<-5?"偏慎":"觀望"),recClass:ret>5?"rec-buy":(ret<-5?"rec-wait":"rec-hold"),firstDate:pts[0].d,lastDate:pts[pts.length-1].d}});if(grid)grid.innerHTML=results.map(function(a){if(a.empty)return\'<div class="k-card"><h4>\'+a.label+\' <span class="rec rec-hold">資料不足</span></h4></div>\';var retCls=a.ret>=0?"change-up":"change-down";return\'<div class="k-card"><h4><span>\'+a.label+\'</span><span class="rec \'+(a.recClass||"")+\'">\'+(a.rec||"")+\'</span></h4><div class="meta">\'+(a.firstDate||"")+\' → \'+(a.lastDate||"")+\' · 收 <strong>$\'+Number(a.last).toFixed(1)+\'</strong></div><div class="meta">漲跌 <span class="\'+retCls+\'">\'+(a.ret>=0?"+":"")+Number(a.ret).toFixed(2)+\'%</span> · 高 $\'+Number(a.periodHigh).toFixed(1)+\' · 低 $\'+Number(a.periodLow).toFixed(1)+\'</div></div>\'}).join("");if(summary)summary.innerHTML="<strong>綜合解讀：</strong> 已用 xaus 一次抓取 "+all.length+" 個交易日分析各週期。此為技術面參考，不構成投資建議。";if(loading)loading.style.display="none";if(content)content.style.display="block"}catch(e){console.error(e);if(loading)loading.innerHTML="分析失敗："+(e.message||e)+\' <button class="refresh-btn" onclick="loadKAnalysis()">重試</button>\'}}window.loadKAnalysis=loadKAnalysisFixed;setTimeout(function(){if(document.getElementById("kGrid"))loadKAnalysisFixed()},1500)})();<\/script>';
-  html = html.replace('</body>', kfix + '</body>');
-
-  document.open();
-  document.write(html);
-  document.close();
+  html = html.replace('</style>', NAVCSS + '</style>');
+  if (html.indexOf('site-nav') < 0) html = html.replace(/<body[^>]*>/, function(m){ return m + NAV; });
+  document.open(); document.write(html); document.close();
 }).catch(function(e){
-  document.body.innerHTML = '<div style="font-family:sans-serif;padding:24px;background:#0f1419;color:#e8eef7"><h1 style="color:#d4af37">金脈終端</h1><p>載入失敗：'+(e&&e.message?e.message:e)+'</p><p><a style="color:#d4af37" href="https://rl625.github.io/gold-costco-app/btc/">鏈脈終端</a></p></div>';
+  document.body.innerHTML = NAV + '<div style="font-family:sans-serif;padding:24px;background:#0f1419;color:#e8eef7"><h1 style="color:#d4af37">金脈終端</h1><p>載入失敗：'+(e&&e.message?e.message:e)+'</p></div>';
 });
 </script>
 </head>
-<body style="background:#0f1419;color:#8b9bb4;font-family:sans-serif;padding:24px">載入金脈終端…</body>
+<body>
+<nav class="site-nav"><a href="https://rl625.github.io/gold-costco-app/" class="on">🥇 黃金</a><a href="https://rl625.github.io/gold-costco-app/btc/">₿ BTC</a><a href="https://rl625.github.io/gold-costco-app/deals/">🛒 好市多特價</a><a href="https://rl625.github.io/costco-blackfriday-2026/">🔥 黑五2026</a></nav>
+<div style="padding:24px">載入金脈終端…</div>
+</body>
 </html>
