@@ -50,8 +50,6 @@ header{text-align:center;padding:14px 0 10px;border-bottom:1px solid var(--bd);m
 header h1{font-size:clamp(1.2rem,3.8vw,1.55rem);font-weight:700}
 header .sub{color:var(--mu);font-size:.82rem;margin-top:6px}
 header .sub a{color:var(--a);text-decoration:none;margin:0 8px;font-weight:500}
-
-
 .toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
 .toolbar input{
   flex:1;min-width:140px;background:var(--card);border:1px solid var(--bd);
@@ -154,10 +152,9 @@ footer{text-align:center;padding:20px;color:var(--mu);font-size:.78rem;line-heig
   </p>
 </header>
 
-
 <div class="toolbar">
   <input id="q" type="search" placeholder="搜尋名稱、品牌或編號…" autocomplete="off"/>
-  <button class="rbtn on" id="btnActive">隱藏過期</button>
+  <button class="rbtn" id="btnActive">顯示過期</button>
   <button class="rbtn" id="btnStock">只看有貨</button>
   <button class="rbtn" id="btnSave">只看有折價</button>
   <button class="rbtn" id="btnCsv">⬇ CSV</button>
@@ -196,10 +193,9 @@ footer{text-align:center;padding:20px;color:var(--mu);font-size:.78rem;line-heig
 </div>
 <div class="empty" id="empty" style="display:none">
   <div>目前沒有符合條件的商品</div>
-  <div class="hint" id="emptyHint">快照中的多數特價已過期。可點「顯示過期」查看歷史資料，或前往官方／黑五頁。</div>
+  <div class="hint" id="emptyHint">沒有符合篩選的商品，可調整分類／品牌／搜尋。</div>
   <div class="actions">
     <button type="button" class="show-exp" id="btnShowExpired">顯示過期商品</button>
-    <a class="go-bf" href="https://rl625.github.io/costco-blackfriday-2026/">🔥 黑五整理頁</a>
     <a class="go-official" href="https://www.costco.com.tw/c/hot-buys" target="_blank" rel="noopener">官方限時優惠</a>
   </div>
 </div>
@@ -207,6 +203,6 @@ footer{text-align:center;padding:20px;color:var(--mu);font-size:.78rem;line-heig
   資料來源：costco.com.tw 靜態整理 · 點欄位標題可排序 · 收藏與價格歷史存在本機<br>
   完整最新清單請以官方「限時優惠 / 把握優惠 / 降價商品」為準
 </footer>
-<script src="./app.js?v=14"></script>
+<script src="./app.js?v=15"></script>
 </body>
 </html>
